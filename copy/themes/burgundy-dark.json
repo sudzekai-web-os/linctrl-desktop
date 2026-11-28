@@ -1,0 +1,33 @@
+{
+    "name": "Тёмная бордовая",
+    "description": "Глубокая бордовая тема с винными оттенками",
+    "iconsFontFamily": "bootstrap-icons",
+
+    "primaryColor": "#c94b70",
+    "dangerColor": "#ef4444",
+    "successColor": "#4caf80",
+    "informationColor": "#60a5cf",
+    "warningColor": "#e0a52b",
+
+    "backgroundColor": "#1c1015",
+    "surfaceColor": "#2b1921",
+    "hoverColor": "#39232d",
+    "activeColor": "#482b38",
+    "borderColor": "#57303e",
+
+    "foregroundColor": "#f5e6eb",
+    "mutedColor": "#b28b9b",
+    "disabledColor": "#735561",
+    "transparentColor": "transparent",
+
+    "fontFamily": "Segoe UI",
+    "fontSize": 16,
+    "iconSize": 22,
+    "headingSize": 26,
+    "subheadingSize": 20,
+    "captionSize": 12,
+
+    "borderRadius": 10,
+    "hoverLightness": 1.2,
+    "activeDarkness": 1.2
+}

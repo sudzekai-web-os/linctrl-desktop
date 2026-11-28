@@ -1,0 +1,12 @@
+{
+    "theme": {
+        "source": "themes/light.json"
+    },
+    "servers": [
+        {
+            "name": "RPI home",
+            "address": "192.168.0.3",
+            "JWT": null
+        }
+    ]
+}

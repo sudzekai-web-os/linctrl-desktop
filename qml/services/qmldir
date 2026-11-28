@@ -1,0 +1,3 @@
+singleton AppWebClient 1.0 AppWebClient.qml
+singleton FileService 1.0 FileService.qml
+singleton FileService 1.0 DirectoryService.qml

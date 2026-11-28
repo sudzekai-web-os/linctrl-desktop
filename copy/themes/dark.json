@@ -1,0 +1,36 @@
+{
+    "name": "Тёмная",
+    "description": "Встроенная тёмная тема приложения",
+
+    "iconsFontFamily": "bootstrap-icons",
+
+    "primaryColor": "#fe2201",
+    "dangerColor": "#dc3545",
+    "successColor": "#28a745",
+    "informationColor": "#17a2b8",
+    "warningColor": "#e0a52b",
+
+    "backgroundColor": "#181818",
+    "surfaceColor": "#1c1c1c",
+    "hoverColor": "#2e2e2e",
+    "activeColor": "#383838",
+    "borderColor": "#3d3d3d",
+
+    "foregroundColor": "#ffffff",
+    "mutedColor": "#808080",
+    "disabledColor": "#555555",
+    "transparentColor": "transparent",
+
+    "fontFamily": "Segoe UI",
+
+    "fontSize": 16,
+    "iconSize": 22,
+    "headingSize": 26,
+    "subheadingSize": 20,
+    "captionSize": 12,
+
+    "borderRadius": 10,
+
+    "hoverLightness": 1.2,
+    "activeDarkness": 1.2
+}

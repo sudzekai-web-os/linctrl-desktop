@@ -1,0 +1,33 @@
+{
+    "name": "Светлая океаническая",
+    "description": "Лёгкая тема с прохладными голубыми оттенками",
+    "iconsFontFamily": "bootstrap-icons",
+
+    "primaryColor": "#2563b8",
+    "dangerColor": "#dc3545",
+    "successColor": "#28965a",
+    "informationColor": "#168aad",
+    "warningColor": "#c28b25",
+
+    "backgroundColor": "#edf3fa",
+    "surfaceColor": "#fafdff",
+    "hoverColor": "#dfeaf7",
+    "activeColor": "#cfdef0",
+    "borderColor": "#bfd0e5",
+
+    "foregroundColor": "#192e48",
+    "mutedColor": "#617c9a",
+    "disabledColor": "#9aadc5",
+    "transparentColor": "transparent",
+
+    "fontFamily": "Segoe UI",
+    "fontSize": 16,
+    "iconSize": 22,
+    "headingSize": 26,
+    "subheadingSize": 20,
+    "captionSize": 12,
+
+    "borderRadius": 10,
+    "hoverLightness": 1.2,
+    "activeDarkness": 1.2
+}

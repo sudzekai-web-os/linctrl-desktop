@@ -1,0 +1,33 @@
+# CMake build directories and generated files
+/build/
+/build-*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/install_manifest.txt
+/compile_commands.json
+/CTestTestfile.cmake
+/build.ninja
+/.ninja_deps
+/.ninja_log
+/Makefile
+/.qt/
+/.rcc/
+
+# Local Qt Creator and QML language server settings
+/.qtcreator/
+/.qmlls.ini
+*.user
+*.user.*
+CMakeUserPresets.json
+
+# QML profiler captures and crash dumps
+*.qtd
+*.qmltrace
+*.dmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
