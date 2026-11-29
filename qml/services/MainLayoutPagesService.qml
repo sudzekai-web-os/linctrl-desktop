@@ -5,8 +5,8 @@ import QtQuick
 QtObject {
     id: root
 
-    property string currentPageId: "server:192.168.0.3:5199"
-    // property string currentPageId: "home"
+    // property string currentPageId: "server:192.168.0.3:5199"
+    property string currentPageId: "home"
     // property string currentPageId: "options"
     // property string currentPageId: "plugins"
 
