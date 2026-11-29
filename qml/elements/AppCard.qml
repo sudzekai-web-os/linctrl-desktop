@@ -12,22 +12,27 @@ Pane {
     property alias borderWidth: bg.border.width
     property alias borderColor: bg.border.color
 
-    implicitWidth: Math.max(
-        elementStyle.width,
-        implicitContentWidth + leftPadding + rightPadding
-    )
+    implicitWidth: implicitContentWidth + leftPadding + rightPadding
 
-    implicitHeight: Math.max(
-        elementStyle.height,
-        implicitContentHeight + topPadding + bottomPadding
-    )
+    implicitHeight: implicitContentHeight + topPadding + bottomPadding
 
-    padding: elementStyle.padding.all
+    // A nonnegative common padding takes precedence over style sides.
+    padding: elementStyle.padding?.all ?? -1
 
-    leftPadding: elementStyle.padding.left
-    rightPadding: elementStyle.padding.right
-    topPadding: elementStyle.padding.top
-    bottomPadding: elementStyle.padding.bottom
+    leftPadding: root.padding >= 0 ? root.padding : (elementStyle.padding?.left ?? 0)
+    rightPadding: root.padding >= 0 ? root.padding : (elementStyle.padding?.right ?? 0)
+    topPadding: root.padding >= 0 ? root.padding : (elementStyle.padding?.top ?? 0)
+    bottomPadding: root.padding >= 0 ? root.padding : (elementStyle.padding?.bottom ?? 0)
+
+    // Keep common padding authoritative, even over explicitly assigned sides.
+    Binding {
+        when: root.padding >= 0
+        restoreMode: Binding.RestoreBindingOrValue
+        root.leftPadding: root.padding
+        root.rightPadding: root.padding
+        root.topPadding: root.padding
+        root.bottomPadding: root.padding
+    }
 
     background: Rectangle {
         id: bg

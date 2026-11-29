@@ -15,9 +15,11 @@ endif()
 
 set_source_files_properties(
     qml/styles/Styles.qml
-    qml/services/AppWebClient.qml
     qml/services/FileService.qml
     qml/services/DirectoryService.qml
+    qml/services/MainLayoutPagesService.qml
+    qml/services/AppDataService.qml
+    qml/services/PluginService.qml
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE
 )
 
@@ -47,6 +49,8 @@ qt_add_qml_module(applinctrl_desktop
 
         qml/styles/elements/AppButtonStyle.qml
         qml/styles/elements/AppCardStyle.qml
+        qml/styles/elements/AppComboBoxStyle.qml
+        qml/styles/elements/AppIconTextStyle.qml
         qml/styles/elements/AppPopupStyle.qml
         qml/styles/elements/AppTextFieldStyle.qml
         qml/styles/elements/AppTextStyle.qml
@@ -57,6 +61,7 @@ qt_add_qml_module(applinctrl_desktop
         qml/elements/AppCard.qml
         qml/elements/AppCheckBox.qml
         qml/elements/AppContent.qml
+        qml/elements/AppComboBox.qml
         qml/elements/AppDialog.qml
         qml/elements/AppHeading.qml
         qml/elements/AppIconButton.qml
@@ -70,9 +75,15 @@ qt_add_qml_module(applinctrl_desktop
 
         qml/services/AppWebClient.qml
         qml/services/FileService.qml
+        qml/services/DirectoryService.qml
+        qml/services/MainLayoutPagesService.qml
+        qml/services/AppDataService.qml
+        qml/services/PluginService.qml
 
         qml/dialogs/AddServerDialog.qml
         qml/dialogs/ServersListDialog.qml
+
+        qml/pages/ServerPluginsPage.qml
 
         qml/pages/HomePage.qml
         qml/pages/home/ServersListSection.qml
@@ -90,6 +101,8 @@ qt_add_qml_module(applinctrl_desktop
 
         qml/layouts/MainLayout.qml
         qml/layouts/PluginLayout.qml
+        qml/layouts/ServerLayout.qml
+
         qml/icons/FavIcon.qml
 
     RESOURCES

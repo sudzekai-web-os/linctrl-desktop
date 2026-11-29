@@ -1,10 +1,11 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import "styles"
+import "services"
 
 ApplicationWindow {
     id: window
-    minimumWidth: 640
+    minimumWidth: 750
     minimumHeight: 480
     title: qsTr("LinCtrl")
     visible: true
@@ -15,5 +16,9 @@ ApplicationWindow {
     Loader {
         anchors.fill: parent
         source: "roots/MainRoot.qml"
+    }
+
+    Component.onCompleted: () => {
+        PluginService.loadPlugins()
     }
 }

@@ -5,49 +5,40 @@ import QtQuick.Layouts
 Pane {
     id: root
 
-    padding: 12
-
     background: Rectangle {
         color: "transparent"
     }
 
+    property alias margins: scrollView.anchors.margins
+
     property string text: "Заголовок"
     default property alias content: contentLayout.data
 
-    contentItem: ColumnLayout {
-        spacing: 5
+    contentItem: ScrollView {
+        id: scrollView
 
-        AppHeading {
-            Layout.fillWidth: true
-            text: root.text
-        }
+        anchors.fill: parent
+        anchors.margins: 12
 
-        ScrollView {
-            id: scrollView
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
 
-            Layout.fillWidth: true
-            Layout.fillHeight: true
+        contentItem: Flickable {
+            id: flickable
 
-            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+            clip: true
 
-            contentItem: Flickable {
-                id: flickable
+            contentWidth: width
+            contentHeight: contentLayout.implicitHeight
 
-                clip: true
+            boundsBehavior: Flickable.StopAtBounds
 
-                contentWidth: width
-                contentHeight: contentLayout.implicitHeight
+            ColumnLayout {
+                id: contentLayout
 
-                boundsBehavior: Flickable.StopAtBounds
+                width: flickable.width
+                height: Math.max(implicitHeight, flickable.height)
 
-                ColumnLayout {
-                    id: contentLayout
-
-                    width: flickable.width
-                    height: implicitHeight
-
-                    spacing: 10
-                }
+                spacing: 10
             }
         }
     }

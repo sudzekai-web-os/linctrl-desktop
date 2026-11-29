@@ -6,7 +6,10 @@ import "options"
 import "../elements"
 
 AppContent {
-    text: "Настройки"
+    AppHeading {
+        Layout.fillWidth: true
+        text: "Настройки"
+    }
 
     AppCard {
         Layout.topMargin: 10
@@ -17,5 +20,9 @@ AppContent {
                 Layout.fillWidth: true
             }
         }
+    }
+
+    Item {
+        Layout.fillHeight: true
     }
 }

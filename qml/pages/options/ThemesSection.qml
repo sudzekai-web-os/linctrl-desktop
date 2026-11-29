@@ -17,7 +17,7 @@ ColumnLayout {
     }
 
     property var themeSources: {
-        return Directory.getFiles("themes");
+        return DirectoryService.getFiles("themes");
     }
 
     GridLayout {
@@ -62,7 +62,7 @@ ColumnLayout {
                     let appdataJson = {};
 
                     try {
-                        appdataJson = JSON.parse(File.readAllText("appdata.json")) ?? {};
+                        appdataJson = JSON.parse(FileService.readAllText("appdata.json")) ?? {};
                     } catch (error) {
                         console.warn(error);
                     }
@@ -71,7 +71,7 @@ ColumnLayout {
 
                     appdataJson.theme.source = btn.localTheme.source;
 
-                    File.writeAllText("appdata.json", JSON.stringify(appdataJson, null, 4));
+                    FileService.writeAllText("appdata.json", JSON.stringify(appdataJson, null, 4));
                 }
 
                 customContent: ColumnLayout {
@@ -86,10 +86,8 @@ ColumnLayout {
 
                             borderWidth: Styles.currentTheme.source === "themes/" + btn.modelData ? 2 : 1
                             borderColor: Styles.currentTheme.source === "themes/" + btn.modelData ? Styles.currentTheme.primaryColor : "#ccc"
-                            leftPadding: 2
-                            rightPadding: 2
-                            topPadding: 2
-                            bottomPadding: 2
+                            
+                            padding: 2
 
                             clip: true
 
@@ -141,14 +139,14 @@ ColumnLayout {
 
                                                     AppIconText {
                                                         Layout.alignment: Qt.AlignHCenter
-                                                        elementStyle: btn.localTheme.text.icon
+                                                        elementStyle: btn.localTheme.iconText.basic
                                                         font.pixelSize: 12
                                                         text: "\uF77D"
                                                     }
 
                                                     AppIconText {
                                                         Layout.alignment: Qt.AlignHCenter
-                                                        elementStyle: btn.localTheme.text.icon
+                                                        elementStyle: btn.localTheme.iconText.basic
                                                         font.pixelSize: 12
                                                         text: "\uF3E5"
                                                     }
@@ -204,8 +202,8 @@ ColumnLayout {
                                                         Layout.fillWidth: true
 
                                                         AppIconText {
-                                                            elementStyle: btn.localTheme.text.icon
-                                                            font.pixelSize: btn.localTheme.text.icon.pixelSize / 2
+                                                            elementStyle: btn.localTheme.iconText.basic
+                                                            font.pixelSize: btn.localTheme.iconText.basic.pixelSize / 2
                                                             text: "\uF52C"
                                                         }
 
@@ -246,11 +244,7 @@ ColumnLayout {
                                                     Layout.fillWidth: true
                                                     color: btn.localTheme.button.primary.basic.color
 
-                                                    padding: 0
-                                                    leftPadding: 0
-                                                    rightPadding: 0
-                                                    topPadding: 2
-                                                    bottomPadding: 2
+                                                    padding: 2
 
                                                     AppSubHeading {
                                                         anchors.centerIn: parent
@@ -264,19 +258,13 @@ ColumnLayout {
                                                     color: btn.localTheme.button.secondary.basic.color
                                                     radius: 6
 
-                                                    padding: 0
-                                                    leftPadding: 4
-                                                    rightPadding: 4
-                                                    topPadding: 5
-                                                    bottomPadding: 5
+                                                    padding: 4
 
                                                     AppIconText {
                                                         anchors.centerIn: parent
-                                                        elementStyle: btn.localTheme.text.subheading
-                                                        color: btn.localTheme.button.primary.basic.text.color
-                                                        font.pixelSize: btn.localTheme.text.subheading.pixelSize / 2
-                                                        font.family: btn.localTheme.text.icon.family
-                                                        text: "\uF3E5"
+                                                        elementStyle: btn.localTheme.iconText.basic
+                                                        font.pixelSize: btn.localTheme.iconText.basic.pixelSize / 2
+                                                        text: "\uF5DE"
                                                     }
                                                 }
                                             }

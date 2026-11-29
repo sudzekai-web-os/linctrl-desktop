@@ -5,7 +5,10 @@ import "../elements"
 import "home"
 
 AppContent {
-    text: "LinCtrl"
+    AppHeading {
+        Layout.fillWidth: true
+        text: "LinCtrl"
+    }
 
     AppCard {
         Layout.topMargin: 10
@@ -16,5 +19,9 @@ AppContent {
                 Layout.fillWidth: true
             }
         }
+    }
+
+    Item {
+        Layout.fillHeight: true
     }
 }

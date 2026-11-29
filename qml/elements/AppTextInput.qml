@@ -12,25 +12,36 @@ TextField {
 
     hoverEnabled: true
 
-    implicitWidth: stateStyle.width > 0 ? stateStyle.width : 200
+    implicitWidth: 200
 
-    implicitHeight: stateStyle.height > 0 ? stateStyle.height : Math.max(contentHeight, font.pixelSize) + topPadding + bottomPadding
+    implicitHeight: Math.max(contentHeight, font.pixelSize) + topPadding + bottomPadding
 
-    padding: stateStyle.padding.all
+    // A nonnegative common padding takes precedence over style sides.
+    padding: stateStyle.padding?.all ?? -1
 
-    leftPadding: stateStyle.padding.left
-    rightPadding: stateStyle.padding.right
-    topPadding: stateStyle.padding.top
-    bottomPadding: stateStyle.padding.bottom
+    leftPadding: root.padding >= 0 ? root.padding : (stateStyle.padding?.left ?? 0)
+    rightPadding: root.padding >= 0 ? root.padding : (stateStyle.padding?.right ?? 0)
+    topPadding: root.padding >= 0 ? root.padding : (stateStyle.padding?.top ?? 0)
+    bottomPadding: root.padding >= 0 ? root.padding : (stateStyle.padding?.bottom ?? 0)
 
     color: stateStyle.text.color
-    placeholderTextColor: Styles.currentTheme.mutedColor
-    selectionColor: Styles.currentTheme.primaryColor
-    selectedTextColor: Styles.currentTheme.foregroundColor
+    placeholderTextColor: Styles.currentTheme.placeholderColor
+    selectionColor: Styles.currentTheme.selectionColor
+    selectedTextColor: Styles.currentTheme.selectedTextColor
 
     font.family: stateStyle.text.family
     font.pixelSize: stateStyle.text.pixelSize
     font.weight: stateStyle.text.weight
+
+    // Keep common padding authoritative, even over explicitly assigned sides.
+    Binding {
+        when: root.padding >= 0
+        restoreMode: Binding.RestoreBindingOrValue
+        root.leftPadding: root.padding
+        root.rightPadding: root.padding
+        root.topPadding: root.padding
+        root.bottomPadding: root.padding
+    }
 
     background: Rectangle {
         color: root.stateStyle.color

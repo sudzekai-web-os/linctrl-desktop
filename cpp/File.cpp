@@ -5,6 +5,7 @@
 #include <QDebug>
 #include <QCoreApplication>
 #include <QDir>
+#include <QUrl>
 
 File::File(QObject *parent) : QObject(parent)
 {
@@ -39,4 +40,12 @@ bool File::writeAllText(const QString &path, const QString &content)
     }
 
     return file.commit();
+}
+
+QUrl File::getFileUrl(const QString &path)
+{
+    return QUrl::fromLocalFile(
+        QDir(QCoreApplication::applicationDirPath())
+            .absoluteFilePath(path)
+    );
 }

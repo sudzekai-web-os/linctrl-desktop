@@ -20,21 +20,16 @@ QtObject {
         try {
             return JSON.parse(FileService.readAllText(root.source)) ?? {};
         } catch (error) {
-            console.warn("Failed to load theme:", error);
             return {};
         }
     }
 
-    // ==================================================
     // METADATA
-    // ==================================================
 
     property string name: sourceJson.name ?? ""
     property string description: sourceJson.description ?? ""
 
-    // ==================================================
     // COLORS
-    // ==================================================
 
     property color primaryColor: sourceJson.primaryColor ?? "#fe2201"
     property color dangerColor: sourceJson.dangerColor ?? "#dc3545"
@@ -49,14 +44,13 @@ QtObject {
     property color borderColor: sourceJson.borderColor ?? "#3d3d3d"
 
     property color foregroundColor: sourceJson.foregroundColor ?? "#ffffff"
+    property color alternativeForegroundColor: sourceJson.alternativeForegroundColor ?? contrastColor(primaryColor)
     property color mutedColor: sourceJson.mutedColor ?? "#808080"
     property color disabledColor: sourceJson.disabledColor ?? "#555555"
 
     property color transparentColor: sourceJson.transparentColor ?? "transparent"
 
-    // ==================================================
     // METRICS
-    // ==================================================
 
     property string iconsFontFamily: sourceJson.iconsFontFamily ?? "bootstrap-icons"
     property string fontFamily: sourceJson.fontFamily ?? "Segoe UI"
@@ -72,601 +66,368 @@ QtObject {
     property real hoverLightness: sourceJson.hoverLightness ?? 1.2
     property real activeDarkness: sourceJson.activeDarkness ?? 1.2
 
-    // ==================================================
-    // COMMON PADDING
-    // ==================================================
+    property real disabledOpacity: sourceJson.disabledOpacity ?? 0.1
+    property color selectionColor: sourceJson.selectionColor ?? primaryColor
+    property color selectedTextColor: sourceJson.selectedTextColor ?? contrastColor(selectionColor)
+    property color placeholderColor: sourceJson.placeholderColor ?? mutedColor
+
+    // Relative luminance gives a readable default for filled controls.
+    function contrastColor(background: color): color {
+        function linear(value) {
+            return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+        }
+        const luminance = 0.2126 * linear(background.r) + 0.7152 * linear(background.g) + 0.0722 * linear(background.b);
+        return luminance > 0.179 ? "#000000" : "#ffffff";
+    }
 
     property Padding zeroPadding: Padding {
         all: 0
     }
-
     property Padding buttonPadding: Padding {
         left: 12
         right: 12
         top: 8
         bottom: 8
     }
-
     property Padding iconPadding: Padding {
         all: 8
     }
-
     property Padding cardPadding: Padding {
         all: 12
     }
-
     property Padding inputPadding: Padding {
         all: 10
     }
-
     property Padding popupPadding: Padding {
         all: 8
     }
-
-    // ==================================================
-    // COMMON BORDERS
-    // ==================================================
 
     property BorderStyle zeroBorder: BorderStyle {
         width: 0
         radius: 0
         color: root.transparentColor
     }
-
     property BorderStyle basicBorder: BorderStyle {
         width: 0
         radius: root.borderRadius
         color: root.transparentColor
     }
-
     property BorderStyle outlinedBorder: BorderStyle {
         width: 1
         radius: root.borderRadius
         color: root.borderColor
     }
-
     property BorderStyle focusedBorder: BorderStyle {
         width: 1
         radius: root.borderRadius
         color: root.primaryColor
     }
 
-    // ==================================================
-    // TEXT
-    // ==================================================
+    component ThemeText: TextStyle {
+        pixelSize: root.fontSize
+        family: root.fontFamily
+        color: root.foregroundColor
+        weight: Font.Normal
+    }
 
-    property AppTextStyle text: AppTextStyle {
+    component IconText: ThemeText {
+        family: root.iconsFontFamily
+        pixelSize: root.iconSize
+    }
 
-        basic: TextStyle {
-            pixelSize: root.fontSize
-            family: root.fontFamily
-            color: root.foregroundColor
-            weight: Font.Normal
+    // Shared state construction keeps every public style path unchanged.
+    component ButtonFrame: FrameStyle {
+        id: frame
+        property color fill: root.transparentColor
+        property bool filled: false
+        property Padding insets: root.buttonPadding
+        property BorderStyle outline: root.basicBorder
+        property TextStyle normalText: root.text.muted
+        property TextStyle hoverText: root.text.basic
+
+        basic: StateStyle {
+            color: frame.fill
+            padding: frame.insets
+            border: frame.outline
+            text: frame.normalText
         }
-
-        icon: TextStyle {
-            pixelSize: root.iconSize
-            family: root.iconsFontFamily
-            color: root.foregroundColor
-            weight: Font.Normal
+        hover: StateStyle {
+            color: frame.filled ? Qt.lighter(frame.fill, root.hoverLightness) : root.hoverColor
+            padding: frame.insets
+            border: frame.outline
+            text: frame.hoverText
         }
-
-        heading: TextStyle {
-            pixelSize: root.headingSize
-            family: root.fontFamily
-            color: root.foregroundColor
-            weight: Font.Bold
+        active: StateStyle {
+            color: frame.filled ? Qt.darker(frame.fill, root.activeDarkness) : root.activeColor
+            padding: frame.insets
+            border: frame.outline
+            text: frame.hoverText
         }
-
-        subheading: TextStyle {
-            pixelSize: root.subheadingSize
-            family: root.fontFamily
-            color: root.foregroundColor
-            weight: Font.DemiBold
-        }
-
-        caption: TextStyle {
-            pixelSize: root.captionSize
-            family: root.fontFamily
-            color: root.mutedColor
-            weight: Font.Normal
-        }
-
-        primary: TextStyle {
-            pixelSize: root.fontSize
-            family: root.fontFamily
-            color: root.primaryColor
-            weight: Font.Normal
-        }
-
-        muted: TextStyle {
-            pixelSize: root.fontSize
-            family: root.fontFamily
-            color: root.mutedColor
-            weight: Font.Normal
-        }
-
-        danger: TextStyle {
-            pixelSize: root.fontSize
-            family: root.fontFamily
-            color: root.dangerColor
-            weight: Font.Normal
-        }
-
-        success: TextStyle {
-            pixelSize: root.fontSize
-            family: root.fontFamily
-            color: root.successColor
-            weight: Font.Normal
-        }
-
-        information: TextStyle {
-            pixelSize: root.fontSize
-            family: root.fontFamily
-            color: root.informationColor
-            weight: Font.Normal
-        }
-
-        warning: TextStyle {
-            pixelSize: root.fontSize
-            family: root.fontFamily
-            color: root.warningColor
-            weight: Font.Normal
+        disabled: StateStyle {
+            color: Qt.alpha(frame.fill, root.disabledOpacity)
+            padding: frame.insets
+            border: frame.outline
+            text: ThemeText {
+                family: frame.normalText.family
+                pixelSize: frame.normalText.pixelSize
+                color: root.disabledColor
+            }
         }
     }
 
-    // ==================================================
-    // BUTTONS
-    // ==================================================
+    component FilledButton: ButtonFrame {
+        id: filledFrame
+        filled: true
+        property color foreground: root.contrastColor(fill)
+        normalText: ThemeText {
+            color: filledFrame.foreground
+        }
+        hoverText: normalText
+    }
+
+    component CardState: StateStyle {
+        id: cardState
+        property color outlineColor: root.transparentColor
+        property int outlineWidth: 0
+        color: root.surfaceColor
+        padding: root.cardPadding
+        text: root.text.basic
+        border: BorderStyle {
+            width: cardState.outlineWidth
+            radius: root.borderRadius
+            color: cardState.outlineColor
+        }
+    }
+
+    component FieldFrame: FrameStyle {
+        id: field
+        property color fill: root.backgroundColor
+        property color accent: root.primaryColor
+        property bool tinted: false
+        property bool hoverFill: true
+        property BorderStyle outline: root.outlinedBorder
+
+        basic: StateStyle {
+            color: field.fill
+            padding: root.inputPadding
+            border: field.outline
+            text: root.text.basic
+        }
+        hover: StateStyle {
+            color: field.tinted ? Qt.tint(field.fill, Qt.alpha(field.accent, 0.05)) : field.hoverFill ? root.hoverColor : field.fill
+            padding: root.inputPadding
+            border: BorderStyle {
+                width: field.outline.width
+                radius: field.outline.radius
+                color: field.tinted ? field.accent : root.mutedColor
+            }
+            text: root.text.basic
+        }
+        active: StateStyle {
+            color: field.tinted ? Qt.tint(field.fill, Qt.alpha(field.accent, 0.1)) : field.fill
+            padding: root.inputPadding
+            border: BorderStyle {
+                width: 1
+                radius: root.borderRadius
+                color: field.accent
+            }
+            text: root.text.basic
+        }
+        disabled: StateStyle {
+            color: root.surfaceColor
+            padding: root.inputPadding
+            border: root.outlinedBorder
+            text: ThemeText {
+                color: root.disabledColor
+            }
+        }
+    }
+
+    component AccentField: FieldFrame {
+        id: accentField
+        tinted: true
+        outline: BorderStyle {
+            width: 1
+            radius: root.borderRadius
+            color: accentField.accent
+        }
+    }
+
+    property AppIconTextStyle iconText: AppIconTextStyle {
+        basic: IconText {}
+        heading: IconText {
+            pixelSize: root.headingSize + 5
+            weight: Font.Bold
+        }
+        subheading: IconText {
+            pixelSize: root.subheadingSize + 5
+            weight: Font.DemiBold
+        }
+        caption: IconText {
+            pixelSize: root.captionSize + 5
+            weight: Font.Normal
+            color: root.mutedColor
+        }
+        primary: IconText {
+            color: root.primaryColor
+        }
+        muted: IconText {
+            color: root.mutedColor
+        }
+        danger: IconText {
+            color: root.dangerColor
+        }
+        success: IconText {
+            color: root.successColor
+        }
+        information: IconText {
+            color: root.informationColor
+        }
+        warning: IconText {
+            color: root.warningColor
+        }
+    }
+
+    property AppTextStyle text: AppTextStyle {
+        basic: ThemeText {}
+        heading: ThemeText {
+            pixelSize: root.headingSize
+            weight: Font.Bold
+        }
+        subheading: ThemeText {
+            pixelSize: root.subheadingSize
+            weight: Font.DemiBold
+        }
+        caption: ThemeText {
+            pixelSize: root.captionSize
+            weight: Font.Normal
+            color: root.mutedColor
+        }
+        primary: ThemeText {
+            color: root.primaryColor
+        }
+        muted: ThemeText {
+            color: root.mutedColor
+        }
+        danger: ThemeText {
+            color: root.dangerColor
+        }
+        success: ThemeText {
+            color: root.successColor
+        }
+        information: ThemeText {
+            color: root.informationColor
+        }
+        warning: ThemeText {
+            color: root.warningColor
+        }
+    }
 
     property AppButtonStyle button: AppButtonStyle {
-
-        // Basic
-
-        basic: FrameStyle {
-            id: basicButton
-
-            basic: StateStyle {
-                color: root.transparentColor
-                padding: root.buttonPadding
-                border: root.basicBorder
-                text: root.text.muted
-            }
-
-            hover: StateStyle {
-                color: root.hoverColor
-                padding: basicButton.basic.padding
-                border: basicButton.basic.border
-                text: root.text.basic
-            }
-
-            active: StateStyle {
-                color: root.activeColor
-                padding: basicButton.basic.padding
-                border: basicButton.basic.border
-                text: root.text.basic
-            }
-
-            disabled: StateStyle {
-                color: root.transparentColor
-                padding: basicButton.basic.padding
-                border: basicButton.basic.border
-
-                text: TextStyle {
-                    family: root.fontFamily
-                    pixelSize: root.fontSize
-                    color: root.disabledColor
-                    weight: Font.Normal
-                }
-            }
+        basic: ButtonFrame {}
+        primary: FilledButton {
+            fill: root.primaryColor
+            foreground: root.alternativeForegroundColor
         }
-
-        // Primary
-
-        primary: FrameStyle {
-            id: primaryButton
-
-            basic: StateStyle {
-                color: root.primaryColor
-                padding: root.buttonPadding
-                border: root.basicBorder
-                text: root.text.basic
-            }
-
-            hover: StateStyle {
-                color: Qt.lighter(primaryButton.basic.color, root.hoverLightness)
-                padding: primaryButton.basic.padding
-                border: primaryButton.basic.border
-                text: primaryButton.basic.text
-            }
-
-            active: StateStyle {
-                color: Qt.darker(primaryButton.basic.color, root.activeDarkness)
-                padding: primaryButton.basic.padding
-                border: primaryButton.basic.border
-                text: primaryButton.basic.text
-            }
-
-            disabled: StateStyle {
-                color: root.surfaceColor
-                padding: primaryButton.basic.padding
-                border: primaryButton.basic.border
-                text: root.text.muted
-            }
+        secondary: ButtonFrame {
+            fill: root.surfaceColor
+            outline: root.outlinedBorder
+            normalText: root.text.basic
         }
-
-        // Secondary
-
-        secondary: FrameStyle {
-            id: secondaryButton
-
-            basic: StateStyle {
-                color: root.surfaceColor
-                padding: root.buttonPadding
-                border: root.outlinedBorder
-                text: root.text.basic
-            }
-
-            hover: StateStyle {
-                color: root.hoverColor
-                padding: secondaryButton.basic.padding
-                border: secondaryButton.basic.border
-                text: secondaryButton.basic.text
-            }
-
-            active: StateStyle {
-                color: root.activeColor
-                padding: secondaryButton.basic.padding
-                border: secondaryButton.basic.border
-                text: secondaryButton.basic.text
-            }
-
-            disabled: basicButton.disabled
+        icon: ButtonFrame {
+            insets: root.iconPadding
+            normalText: root.iconText.muted
+            hoverText: root.iconText.basic
         }
-
-        // Icon
-
-        icon: FrameStyle {
-            id: iconButton
-
-            basic: StateStyle {
-                color: root.transparentColor
-                padding: root.iconPadding
-                border: root.basicBorder
-
-                text: TextStyle {
-                    family: root.iconsFontFamily
-                    pixelSize: root.iconSize
-                    color: root.mutedColor
-                    weight: Font.Normal
-                }
-            }
-
-            hover: StateStyle {
-                color: root.hoverColor
-                padding: iconButton.basic.padding
-                border: iconButton.basic.border
-                text: root.text.icon
-            }
-
-            active: StateStyle {
-                color: root.activeColor
-                padding: iconButton.basic.padding
-                border: iconButton.basic.border
-                text: root.text.icon
-            }
-
-            disabled: StateStyle {
-                color: root.transparentColor
-                padding: iconButton.basic.padding
-                border: iconButton.basic.border
-
-                text: TextStyle {
-                    family: root.iconsFontFamily
-                    pixelSize: root.iconSize
-                    color: root.disabledColor
-                    weight: Font.Normal
-                }
-            }
+        danger: FilledButton {
+            fill: root.dangerColor
         }
-
-        // Danger
-
-        danger: FrameStyle {
-            id: dangerButton
-
-            basic: StateStyle {
-                color: root.dangerColor
-                padding: root.buttonPadding
-                border: root.basicBorder
-                text: root.text.basic
-            }
-
-            hover: StateStyle {
-                color: Qt.lighter(dangerButton.basic.color, root.hoverLightness)
-                padding: dangerButton.basic.padding
-                border: dangerButton.basic.border
-                text: dangerButton.basic.text
-            }
-
-            active: StateStyle {
-                color: Qt.darker(dangerButton.basic.color, root.activeDarkness)
-                padding: dangerButton.basic.padding
-                border: dangerButton.basic.border
-                text: dangerButton.basic.text
-            }
-
-            disabled: primaryButton.disabled
+        success: FilledButton {
+            fill: root.successColor
         }
-
-        // Success
-
-        success: FrameStyle {
-            id: successButton
-
-            basic: StateStyle {
-                color: root.successColor
-                padding: root.buttonPadding
-                border: root.basicBorder
-                text: root.text.basic
-            }
-
-            hover: StateStyle {
-                color: Qt.lighter(successButton.basic.color, root.hoverLightness)
-                padding: successButton.basic.padding
-                border: successButton.basic.border
-                text: successButton.basic.text
-            }
-
-            active: StateStyle {
-                color: Qt.darker(successButton.basic.color, root.activeDarkness)
-                padding: successButton.basic.padding
-                border: successButton.basic.border
-                text: successButton.basic.text
-            }
-
-            disabled: primaryButton.disabled
+        information: FilledButton {
+            fill: root.informationColor
         }
-
-        // Information
-
-        information: FrameStyle {
-            id: informationButton
-
-            basic: StateStyle {
-                color: root.informationColor
-                padding: root.buttonPadding
-                border: root.basicBorder
-                text: root.text.basic
-            }
-
-            hover: StateStyle {
-                color: Qt.lighter(informationButton.basic.color, root.hoverLightness)
-                padding: informationButton.basic.padding
-                border: informationButton.basic.border
-                text: informationButton.basic.text
-            }
-
-            active: StateStyle {
-                color: Qt.darker(informationButton.basic.color, root.activeDarkness)
-                padding: informationButton.basic.padding
-                border: informationButton.basic.border
-                text: informationButton.basic.text
-            }
-
-            disabled: primaryButton.disabled
+        warning: FilledButton {
+            fill: root.warningColor
         }
-
-        // Warning
-
-        warning: FrameStyle {
-            id: warningButton
-
-            basic: StateStyle {
-                color: root.warningColor
-                padding: root.buttonPadding
-                border: root.basicBorder
-                text: root.text.basic
-            }
-
-            hover: StateStyle {
-                color: Qt.lighter(warningButton.basic.color, root.hoverLightness)
-                padding: warningButton.basic.padding
-                border: warningButton.basic.border
-                text: warningButton.basic.text
-            }
-
-            active: StateStyle {
-                color: Qt.darker(warningButton.basic.color, root.activeDarkness)
-                padding: warningButton.basic.padding
-                border: warningButton.basic.border
-                text: warningButton.basic.text
-            }
-
-            disabled: primaryButton.disabled
-        }
-
         muted: basic
     }
 
-    // ==================================================
-    // CARDS
-    // ==================================================
-
     property AppCardStyle card: AppCardStyle {
-
-        basic: StateStyle {
-            color: root.surfaceColor
-            padding: root.cardPadding
-            border: root.basicBorder
-            text: root.text.basic
-        }
-
-        secondary: StateStyle {
+        basic: CardState {}
+        secondary: CardState {
             color: root.backgroundColor
-            padding: root.cardPadding
-            border: root.basicBorder
-            text: root.text.basic
         }
-
-        primary: StateStyle {
-            color: root.surfaceColor
-            padding: root.cardPadding
-            text: root.text.basic
-
-            border: BorderStyle {
-                width: 1
-                radius: root.borderRadius
-                color: root.primaryColor
-            }
+        primary: CardState {
+            outlineWidth: 1
+            outlineColor: root.primaryColor
         }
-
-        danger: StateStyle {
-            color: root.surfaceColor
-            padding: root.cardPadding
-            text: root.text.basic
-
-            border: BorderStyle {
-                width: 1
-                radius: root.borderRadius
-                color: root.dangerColor
-            }
+        danger: CardState {
+            outlineWidth: 1
+            outlineColor: root.dangerColor
         }
-
-        success: StateStyle {
-            color: root.surfaceColor
-            padding: root.cardPadding
-            text: root.text.basic
-
-            border: BorderStyle {
-                width: 1
-                radius: root.borderRadius
-                color: root.successColor
-            }
+        success: CardState {
+            outlineWidth: 1
+            outlineColor: root.successColor
         }
-
-        information: StateStyle {
-            color: root.surfaceColor
-            padding: root.cardPadding
-            text: root.text.basic
-
-            border: BorderStyle {
-                width: 1
-                radius: root.borderRadius
-                color: root.informationColor
-            }
+        information: CardState {
+            outlineWidth: 1
+            outlineColor: root.informationColor
         }
-
-        warning: StateStyle {
-            color: root.surfaceColor
-            padding: root.cardPadding
-            text: root.text.basic
-
-            border: BorderStyle {
-                width: 1
-                radius: root.borderRadius
-                color: root.warningColor
-            }
+        warning: CardState {
+            outlineWidth: 1
+            outlineColor: root.warningColor
         }
-
         muted: secondary
     }
 
-    // ==================================================
-    // TEXT INPUTS
-    // ==================================================
-
     property AppTextFieldStyle textInput: AppTextFieldStyle {
-
-        basic: FrameStyle {
-            id: basicInput
-
-            basic: StateStyle {
-                color: root.backgroundColor
-                padding: root.inputPadding
-                border: root.outlinedBorder
-                text: root.text.basic
-            }
-
-            hover: StateStyle {
-                color: basicInput.basic.color
-                padding: basicInput.basic.padding
-                text: basicInput.basic.text
-
-                border: BorderStyle {
-                    width: 1
-                    radius: root.borderRadius
-                    color: root.mutedColor
-                }
-            }
-
-            active: StateStyle {
-                color: basicInput.basic.color
-                padding: basicInput.basic.padding
-                text: basicInput.basic.text
-                border: root.focusedBorder
-            }
-
-            disabled: StateStyle {
-                color: root.surfaceColor
-                padding: basicInput.basic.padding
-                border: basicInput.basic.border
-                text: root.text.muted
-            }
+        basic: FieldFrame {}
+        primary: AccentField {
+            accent: root.primaryColor
         }
-
-        danger: FrameStyle {
-            basic: StateStyle {
-                color: root.backgroundColor
-                padding: root.inputPadding
-                text: root.text.basic
-
-                border: BorderStyle {
-                    width: 1
-                    radius: root.borderRadius
-                    color: root.dangerColor
-                }
-            }
-
-            hover: basic
-            active: basic
-            disabled: basicInput.disabled
+        secondary: FieldFrame {
+            fill: root.surfaceColor
+            outline: root.basicBorder
         }
-
-        success: FrameStyle {
-            basic: StateStyle {
-                color: root.backgroundColor
-                padding: root.inputPadding
-                text: root.text.basic
-
-                border: BorderStyle {
-                    width: 1
-                    radius: root.borderRadius
-                    color: root.successColor
-                }
-            }
-
-            hover: basic
-            active: basic
-            disabled: basicInput.disabled
+        danger: AccentField {
+            accent: root.dangerColor
         }
+        success: AccentField {
+            accent: root.successColor
+        }
+        information: AccentField {
+            accent: root.informationColor
+        }
+        muted: basic
+        warning: basic
+    }
 
+    property AppComboBoxStyle comboBox: AppComboBoxStyle {
+        basic: FieldFrame {
+            hoverFill: false
+        }
         primary: basic
         secondary: basic
-        muted: basic
+        danger: AccentField {
+            accent: root.dangerColor
+        }
+        success: AccentField {
+            accent: root.successColor
+        }
         information: basic
+        muted: basic
         warning: basic
     }
 
     property AppPopupStyle popup: AppPopupStyle {
-
         basic: StateStyle {
             color: root.surfaceColor
             padding: root.popupPadding
             border: root.outlinedBorder
             text: root.text.basic
         }
-
         primary: basic
         secondary: basic
         muted: basic

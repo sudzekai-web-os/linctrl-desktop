@@ -1,9 +1,11 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import "."
 import "../elements"
 import "../styles"
-import "../styles/types"
+import "../services"
 
 AppDialog {
     id: root
@@ -16,11 +18,6 @@ AppDialog {
         onAddition: address => {
             root.addresses = [...root.addresses, address];
             root.onSelection(address);
-        }
-
-        onBackBtnClicked: () => {
-            addServerDialog.close();
-            root.open();
         }
     }
 
@@ -40,16 +37,19 @@ AppDialog {
         model: root.addresses
 
         delegate: RowLayout {
+            id: item
+            required property var modelData
+
             Layout.fillWidth: true
             spacing: 5
             AppButton {
                 elementStyle: Styles.currentTheme.button.secondary
                 Layout.fillWidth: true
-                text: modelData
+                text: item.modelData
 
                 onClicked: {
                     root.close();
-                    root.onSelection(modelData);
+                    root.onSelection(item.modelData);
                 }
             }
             AppButton {
@@ -58,8 +58,8 @@ AppDialog {
 
                     for (let state of ["basic", "hover", "active", "disabled"]) {
                         style[state].text = {
-                            family: Styles.currentTheme.text.icon.family,
-                            pixelSize: Styles.currentTheme.text.icon.pixelSize,
+                            family: Styles.currentTheme.iconText.basic.family,
+                            pixelSize: Styles.currentTheme.iconText.basic.pixelSize,
                             color: style[state].text.color
                         };
                         style[state].padding = {
@@ -75,7 +75,7 @@ AppDialog {
                 text: "\uF5DE"
 
                 onClicked: {
-                    root.addresses = root.addresses.filter(address => address !== modelData);
+                    root.addresses = root.addresses.filter(address => address !== item.modelData);
                 }
             }
         }

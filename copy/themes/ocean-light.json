@@ -16,6 +16,7 @@
     "borderColor": "#bfd0e5",
 
     "foregroundColor": "#192e48",
+    "alternativeForegroundColor": "#ffffff",
     "mutedColor": "#617c9a",
     "disabledColor": "#9aadc5",
     "transparentColor": "transparent",

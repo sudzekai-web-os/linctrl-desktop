@@ -13,6 +13,7 @@
   "activeColor": "#484339",
   "borderColor": "#5e594e",
   "foregroundColor": "#f8f0dc",
+  "alternativeForegroundColor": "#000000",
   "mutedColor": "#bcb299",
   "disabledColor": "#6d675b",
   "transparentColor": "transparent",

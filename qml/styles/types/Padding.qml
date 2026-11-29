@@ -1,12 +1,10 @@
 import QtQuick
-import "."
 
 QtObject {
-    id: root
-
-    property int all: 0
-    property int left: root.all
-    property int right: root.all
-    property int top: root.all
-    property int bottom: root.all
+    // -1 means unset; zero explicitly removes padding on every side.
+    property real all: -1
+    property real left: 0
+    property real right: 0
+    property real top: 0
+    property real bottom: 0
 }

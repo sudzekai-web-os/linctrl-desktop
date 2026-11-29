@@ -7,5 +7,6 @@ Text {
     color: elementStyle.color
     font.pixelSize: elementStyle.pixelSize
     font.family: elementStyle.family
+    font.weight: elementStyle.weight ?? Font.Normal
     wrapMode: Text.WordWrap
 }

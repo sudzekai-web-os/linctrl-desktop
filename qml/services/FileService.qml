@@ -5,10 +5,13 @@ import QtQuick
 import linctrl_desktop
 
 QtObject {
-    readonly property var writeAllText: function (fileName, text) {
-        File.writeAllText(fileName, text)
+    function writeAllText(fileName, text) {
+        File.writeAllText(fileName, text);
     }
-    readonly property var readAllText: function(fileName) {
-        return File.readAllText(fileName)
+    function readAllText(fileName) {
+        return File.readAllText(fileName);
+    }
+    function getFileUrl(fileName) {
+        return File.getFileUrl(fileName);
     }
 }

@@ -1,118 +1,103 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls.Basic
-import "."
-import "../dialogs"
 import "../elements"
 import "../styles"
-import "../styles/types"
+import "../services"
 
-AppCard {
+AppContent {
     id: root
-    width: 300
 
-    ServersListDialog {
-        id: serversListDialog
-        onSelection: (address) => {
-            ipAddressInput.text = address
-        }
+    AppWebClient {
+        id: webClient
     }
 
-    ColumnLayout {
-        spacing: 5
-        anchors.fill: parent
+    property string name
+    property string address
 
-        AppText {
-            Layout.alignment: Qt.AlignCenter
-            text: "LinCtrl"
-            font.weight: Font.Bold
-            font.pixelSize: 25
-        }
+    signal login(string jwt, string username, string role)
 
-        AppText {
-            Layout.alignment: Qt.AlignCenter
-            text: "Вход"
-            font.weight: Font.DemiBold
-            font.pixelSize: 18
-            Layout.bottomMargin: 10
-        }
+    property bool loading: false
+    property string error: ""
+    AppCard {
+        anchors.centerIn: parent
+        width: 300
 
-        Item {
-            id: ipAddressContainer
-            Layout.fillWidth: true
-            implicitHeight: childrenRect.y + childrenRect.height
+        ColumnLayout {
+            spacing: 5
+            anchors.fill: parent
 
-            AppTextInput {
-                id: ipAddressInput
-                anchors.left: parent.left
-                anchors.right: parent.right
-                rightPadding: 40
-                placeholderText: "Ip адрес или url"
+            AppHeading {
+                Layout.alignment: Qt.AlignCenter
+                text: root.name
+                font.weight: Font.Bold
             }
 
-            readonly property var buttonStyle: {
-                let style = Styles.cloneStyle(Styles.currentTheme.button.secondary);
+            AppSubHeading {
+                Layout.alignment: Qt.AlignCenter
+                text: "Вход"
+                font.weight: Font.DemiBold
+                Layout.bottomMargin: 10
+            }
 
-                for (let state of ["basic", "hover", "active", "disabled"]) {
-                    style[state].text = {
-                        family: Styles.currentTheme.text.icon.family,
-                        pixelSize: Styles.currentTheme.text.icon.pixelSize,
-                        color: style[state].text.color
-                    };
-                    style[state].padding = {};
-                    style[state].width = 30;
-                    style[state].height = 30;
-                }
+            AppTextInput {
+                id: usernameInput
+                Layout.fillWidth: true
+                placeholderText: "Имя пользователя"
+                enabled: !root.loading
+            }
 
-                return style;
+            AppTextInput {
+                id: passwordInput
+                Layout.fillWidth: true
+                placeholderText: "Пароль"
+                echoMode: TextInput.Password
+                enabled: !root.loading
+            }
+
+            AppText {
+                Layout.maximumWidth: parent.width
+                Layout.fillWidth: true
+                elementStyle: Styles.currentTheme.text.danger
+                visible: root.error != ""
+                text: root.error
+            }
+
+            AppSeparator {
+                Layout.preferredWidth: parent.width - 20
+                Layout.alignment: Qt.AlignCenter
+                Layout.topMargin: 5
+                Layout.bottomMargin: 5
+                enabled: !root.loading
             }
 
             AppButton {
-                id: listButton
-                text: "\uF479"
-                x: ipAddressInput.width - 35
-                y: 5
+                Layout.fillWidth: true
+                elementStyle: Styles.currentTheme.button.primary
+                text: "Войти"
 
-                elementStyle: ipAddressContainer.buttonStyle
+                enabled: !root.loading
 
-                onClicked: serversListDialog.open()
+                onClicked: {
+                    root.error = "";
+                    root.loading = true;
 
-                HoverHandler {
-                    id: listButtonHoverHandler
-                }
+                    webClient.post(root.address + "/auth/login", {
+                        username: usernameInput.text,
+                        password: passwordInput.text
+                    }, resp => {
+                        root.loading = false;
 
-                AppPopup {
-                    visible: listButtonHoverHandler.hovered
-                    x: listButton.width + 5
-                    y: (listButton.height - height) / 2
-
-                    AppText {
-                        text: "Список Ip адресов"
-                    }
+                        if (resp.success && resp.data?.token) {
+                            let role = resp.data.roleId === 1 ? "Administrator"
+                                : resp.data.roleId === 3 ? "Manager"
+                                : "Viewer"
+                            root.login(resp.data.token, resp.data.username, role);
+                        } else {
+                            root.error = resp.error?.message ?? `Ошибка авторизации: ${resp.status}`;
+                        }
+                    });
                 }
             }
-        }
-
-        AppTextInput {
-            Layout.fillWidth: true
-            placeholderText: "Имя пользователя"
-        }
-
-        AppTextInput {
-            Layout.fillWidth: true
-            placeholderText: "Пароль"
-            echoMode: TextInput.Password
-        }
-
-        AppSeparator {
-            Layout.topMargin: 5
-            Layout.bottomMargin: 5
-        }
-
-        AppButton {
-            Layout.fillWidth: true
-            elementStyle: Styles.currentTheme.button.primary
-            text: "Войти"
         }
     }
 }
