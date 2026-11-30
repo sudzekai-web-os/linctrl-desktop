@@ -89,7 +89,7 @@ PluginCatalog::Result PluginCatalog::scan(const QString &directory)
             ids.insert(id);
             entries.insert(id, QVariantMap{{"folder", folder}, {"entry", QUrl::fromLocalFile(canonicalEntry)},
                 {"libraries", libraries}});
-            items.append(QVariantMap{{"id", id}, {"name", name}, {"summary", metadata.value("summary").toString()}});
+            items.append(QVariantMap{{"id", id}, {"name", name}, {"summary", metadata.value("summary").toString()}, {"icon", metadata.value("icon").toString()}});
         }
     }
 

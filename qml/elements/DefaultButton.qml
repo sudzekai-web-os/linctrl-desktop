@@ -12,6 +12,7 @@ Button {
     implicitWidth: implicitContentWidth + 28
     horizontalPadding: 14
     hoverEnabled: true
+    opacity: enabled ? 1 : 0.48
     font.pixelSize: 13
     font.weight: Font.Medium
 

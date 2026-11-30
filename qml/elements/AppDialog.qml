@@ -48,8 +48,10 @@ Dialog {
         implicitHeight: root.acceptText !== "" || root.cancelText !== "" ? buttons.implicitHeight + root.bottomPadding : 0
         implicitWidth: buttons.implicitWidth + root.leftPadding + root.rightPadding
 
-        RowLayout {
+        AppActionPanel {
             id: buttons
+            anchors.left: parent.left
+            anchors.leftMargin: root.leftPadding
             anchors.right: parent.right
             anchors.rightMargin: root.rightPadding
 

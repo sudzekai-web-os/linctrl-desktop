@@ -51,6 +51,7 @@ qt_add_qml_module(applinctrl
 
     RESOURCES
         ${STYLE_FILES}
+        qml/fonts/bootstrap-icons.ttf
         qml/fonts/Inter-Regular.ttf
         qml/fonts/Inter-Medium.ttf
         qml/fonts/Inter-Bold.ttf
@@ -94,6 +95,9 @@ qt_add_qml_module(applinctrl
         qml/elements/NavigationCard.qml
         qml/elements/AppText.qml
         qml/elements/AppCard.qml
+        qml/elements/AppActionPanel.qml
+        qml/elements/AppCheckBox.qml
+        qml/layouts/PluginLayout.qml
         qml/elements/ResizableSplit.qml
         qml/elements/AppDialog.qml
         qml/elements/AppIconButton.qml

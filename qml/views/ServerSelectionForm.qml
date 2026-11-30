@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 
 ColumnLayout {
+    id: root
+    property string error: ""
     spacing: 12
 
     AppComboBox {
@@ -30,6 +32,25 @@ ColumnLayout {
     AddServerDialog {
         id: addServerDialog
         onServerAdded: server.currentIndex = server.count - 1
+    }
+
+    DefaultButton {
+        Layout.fillWidth: true
+        text: "Удалить сервер из списка"
+        enabled: server.currentIndex >= 0 && server.count > 0
+        onClicked: {
+            const index = server.currentIndex
+            root.error = ServerCatalog.remove(ServerCatalog.items[index])
+            if (!root.error)
+                server.currentIndex = Math.min(index, server.count - 1)
+        }
+    }
+
+    AppText {
+        Layout.fillWidth: true
+        visible: root.error.length > 0
+        text: root.error
+        color: Theme.palette.accent
     }
 
     DefaultButton {

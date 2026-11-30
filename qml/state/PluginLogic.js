@@ -4,7 +4,7 @@ function refresh(state, files, storage) {
     const result = files.scan()
     const flags = storage.read("plugins").enabled || {}
     state.items = Array.from(result.items, plugin => ({
-        id: plugin.id, name: plugin.name, summary: plugin.summary, enabled: flags[plugin.id] === true
+        id: plugin.id, name: plugin.name, icon: plugin.icon, summary: plugin.summary, enabled: flags[plugin.id] === true
     }))
     state.error = result.error || ""
     state.changed()

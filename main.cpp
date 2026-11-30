@@ -30,6 +30,7 @@ int main(int argc, char *argv[])
         ":/qt/qml/linctrl/qml/fonts/Inter-SemiBold.ttf");
 
 
+    QFontDatabase::addApplicationFont(":/qt/qml/linctrl/qml/fonts/bootstrap-icons.ttf");
     app.setFont(QFont("Inter", 10));
 
     QCoreApplication::setOrganizationName("LinCtrl");

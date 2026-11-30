@@ -5,6 +5,16 @@ function sameServer(first, second) {
         && Boolean(first.secure) === Boolean(second.secure)
 }
 
+function remove(catalog, storage, server) {
+    if (!server)
+        return qsTr("Выберите сервер.")
+    const servers = catalog.items.filter(item => !sameServer(item, server))
+    if (!storage.write("servers", { items: servers }))
+        return qsTr("Не удалось удалить сервер из списка.")
+    catalog.items = servers
+    return ""
+}
+
 function add(catalog, network, storage, address, input, secure) {
     const host = network.normalizeHost(address)
     if (!host)

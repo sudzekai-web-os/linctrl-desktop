@@ -38,7 +38,7 @@ Item {
 
         WorkspaceSidebar {
             visible: root.page !== "home"
-            Layout.preferredWidth: root.width < 920 ? 176 : 232
+            Layout.preferredWidth: 48
             Layout.fillHeight: true
             page: root.page
             onOpenPage: page => root.navigate(page)

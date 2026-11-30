@@ -14,4 +14,8 @@ QtObject {
     function contains(server) {
         return items.some(item => Logic.sameServer(item, server))
     }
+
+    function remove(server) {
+        return Logic.remove(root, DesktopStorage, server)
+    }
 }
