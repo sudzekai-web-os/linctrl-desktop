@@ -1,6 +1,69 @@
+# CMake build directories and generated files
 /build/
+/build-*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/install_manifest.txt
+/compile_commands.json
+/CTestTestfile.cmake
+/build.ninja
+/.ninja_deps
+/.ninja_log
+/Makefile
+/.qt/
+/.rcc/
+
+# Local Qt Creator and QML language server settings
 /.qtcreator/
-/CMakeUserPresets.json
+/.qmlls.ini
+/src/.qmlls.ini
 *.user
-/.vscode
-run.ps1/.qmlls.ini
+*.user.*
+CMakeUserPresets.json
+
+# QML profiler captures and crash dumps
+*.qtd
+*.qmltrace
+*.dmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Runtime state and local credentials
+appdata.json
+!/src/copy/appdata.json
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.pfx
+
+# Local output, diagnostics and backups
+/out/
+/artifacts/
+/package/
+/archives/
+/plugins/
+/backups/
+*.log
+*.bak
+*.tmp
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.so
+*.dylib
+/.vs/
+/.cache/
+/.codex/
+/.agents/
+AGENTS.md
+__pycache__/
+*.pyc

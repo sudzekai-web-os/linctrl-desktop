@@ -1,0 +1,26 @@
+{
+    "cmake.cmakePath": "C:/Langs/Qt/Tools/CMake_64/bin/cmake.exe",
+    "cmake.generator": "Ninja",
+    "cmake.sourceDirectory": "${workspaceFolder}",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.configureOnOpen": true,
+    "cmake.useVsDeveloperEnvironment": "always",
+    "cmake.configureSettings": {
+        "CMAKE_PREFIX_PATH": "C:/Langs/Qt/6.12.1/msvc2022_64",
+        "CMAKE_MAKE_PROGRAM": "C:/Langs/Qt/Tools/Ninja/ninja.exe",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "QT_QML_GENERATE_QMLLS_INI": true
+    },
+    "cmake.environment": {
+        "PATH": "C:/Langs/Qt/6.12.1/msvc2022_64/bin;${env:PATH}"
+    },
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "qt-core.qtInstallationRoot": "C:/Langs/Qt",
+    "qt-qml.qmlls.customExePath": "C:/Langs/Qt/6.12.1/msvc2022_64/bin/qmlls.exe",
+    "qt-qml.qmlls.customArgs": [],
+    "qt-qml.qmlls.additionalImportPaths": [
+        "${workspaceFolder}/build/src",
+        "C:/Langs/Qt/6.12.1/msvc2022_64/qml"
+    ],
+    "qt-qml.qmlls.useNoCMakeCalls": true
+}

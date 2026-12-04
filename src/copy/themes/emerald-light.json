@@ -1,0 +1,34 @@
+{
+    "name": "Светлая изумрудная",
+    "description": "Светлая природная тема с зелёными акцентами",
+    "iconsFontFamily": "bootstrap-icons",
+
+    "primaryColor": "#21865a",
+    "dangerColor": "#d64550",
+    "successColor": "#249a49",
+    "informationColor": "#268fa8",
+    "warningColor": "#bd8d26",
+
+    "backgroundColor": "#edf5ef",
+    "surfaceColor": "#fafffb",
+    "hoverColor": "#deeee3",
+    "activeColor": "#cce4d5",
+    "borderColor": "#bfd8c9",
+
+    "foregroundColor": "#19382a",
+    "alternativeForegroundColor": "#000000",
+    "mutedColor": "#607d6c",
+    "disabledColor": "#a0b9aa",
+    "transparentColor": "transparent",
+
+    "fontFamily": "Segoe UI",
+    "fontSize": 16,
+    "iconSize": 22,
+    "headingSize": 26,
+    "subheadingSize": 20,
+    "captionSize": 12,
+
+    "borderRadius": 10,
+    "hoverLightness": 1.2,
+    "activeDarkness": 1.2
+}

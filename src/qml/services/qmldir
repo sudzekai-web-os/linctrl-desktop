@@ -1,0 +1,3 @@
+singleton FileService 1.0 FileService.qml
+singleton DirectoryService 1.0 DirectoryService.qml
+singleton PluginService 1.0 PluginService.qml

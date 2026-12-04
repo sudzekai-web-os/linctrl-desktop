@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Qt-6.12.1-msvc2022_64-x86_64_VSCommunity_2026_Release_amd64",
+    "visualStudio": "54f69a09",
+    "visualStudioArchitecture": "x64",
+    "isTrusted": true,
+    "preferredGenerator": {
+      "name": "Ninja"
+    },
+    "cmakeSettings": {
+      "QT_QML_GENERATE_QMLLS_INI": "ON",
+      "CMAKE_CXX_FLAGS_DEBUG_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO_INIT": "-DQT_QML_DEBUG -DQT_DECLARATIVE_DEBUG"
+    },
+    "environmentVariables": {
+      "VSCODE_QT_INSTALLATION": "C:\\Langs\\Qt\\6.12.1\\msvc2022_64",
+      "PATH": "C:\\Langs\\Qt\\6.12.1\\msvc2022_64\\bin;${env:PATH};C:\\Langs\\Qt\\Tools\\Ninja"
+    },
+    "toolchainFile": "C:\\Langs\\Qt\\6.12.1\\msvc2022_64\\lib\\cmake\\Qt6\\qt.toolchain.cmake"
+  }
+]
