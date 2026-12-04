@@ -18,6 +18,7 @@
 # Local Qt Creator and QML language server settings
 /.qtcreator/
 /.qmlls.ini
+/src/.qmlls.ini
 *.user
 *.user.*
 CMakeUserPresets.json
@@ -31,3 +32,38 @@ CMakeUserPresets.json
 .DS_Store
 Thumbs.db
 Desktop.ini
+# Runtime state and local credentials
+appdata.json
+!/src/copy/appdata.json
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.pfx
+
+# Local output, diagnostics and backups
+/out/
+/artifacts/
+/package/
+/archives/
+/plugins/
+/backups/
+*.log
+*.bak
+*.tmp
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.so
+*.dylib
+/.vs/
+/.cache/
+/.codex/
+/.agents/
+AGENTS.md
+__pycache__/
+*.pyc

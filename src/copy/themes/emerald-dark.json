@@ -1,0 +1,34 @@
+{
+    "name": "Тёмная изумрудная",
+    "description": "Глубокие зелёные оттенки с изумрудным акцентом",
+    "iconsFontFamily": "bootstrap-icons",
+
+    "primaryColor": "#35b881",
+    "dangerColor": "#e85b65",
+    "successColor": "#62d68a",
+    "informationColor": "#38b9ce",
+    "warningColor": "#e5ba56",
+
+    "backgroundColor": "#101c17",
+    "surfaceColor": "#192b22",
+    "hoverColor": "#233a2e",
+    "activeColor": "#2d493a",
+    "borderColor": "#304b3d",
+
+    "foregroundColor": "#e4f5eb",
+    "alternativeForegroundColor": "#000000",
+    "mutedColor": "#8cae9b",
+    "disabledColor": "#526e5f",
+    "transparentColor": "transparent",
+
+    "fontFamily": "Segoe UI",
+    "fontSize": 16,
+    "iconSize": 22,
+    "headingSize": 26,
+    "subheadingSize": 20,
+    "captionSize": 12,
+
+    "borderRadius": 10,
+    "hoverLightness": 1.2,
+    "activeDarkness": 1.2
+}

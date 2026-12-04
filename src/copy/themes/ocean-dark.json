@@ -1,0 +1,34 @@
+{
+    "name": "Тёмная океаническая",
+    "description": "Холодная тема в оттенках глубокого океана",
+    "iconsFontFamily": "bootstrap-icons",
+
+    "primaryColor": "#4299e1",
+    "dangerColor": "#ef646f",
+    "successColor": "#48c78e",
+    "informationColor": "#38bdf8",
+    "warningColor": "#eab854",
+
+    "backgroundColor": "#101923",
+    "surfaceColor": "#192837",
+    "hoverColor": "#22364a",
+    "activeColor": "#2b4258",
+    "borderColor": "#30475e",
+
+    "foregroundColor": "#e4edf7",
+    "alternativeForegroundColor": "#000000",
+    "mutedColor": "#839bb4",
+    "disabledColor": "#4e647b",
+    "transparentColor": "transparent",
+
+    "fontFamily": "Segoe UI",
+    "fontSize": 16,
+    "iconSize": 22,
+    "headingSize": 26,
+    "subheadingSize": 20,
+    "captionSize": 12,
+
+    "borderRadius": 10,
+    "hoverLightness": 1.2,
+    "activeDarkness": 1.2
+}

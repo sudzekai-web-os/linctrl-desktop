@@ -1,5 +1,0 @@
-singleton FileService 1.0 FileService.qml
-singleton DirectoryService 1.0 DirectoryService.qml
-singleton MainLayoutPagesService 1.0 MainLayoutPagesService.qml
-singleton AppDataService 1.0 AppDataService.qml
-singleton PluginService 1.0 PluginService.qml

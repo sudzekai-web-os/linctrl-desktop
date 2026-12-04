@@ -1,0 +1,5 @@
+file(MAKE_DIRECTORY "${DESTINATION}")
+file(COPY "${SOURCE}/fonts" "${SOURCE}/themes" DESTINATION "${DESTINATION}")
+if(NOT EXISTS "${DESTINATION}/appdata.json")
+    configure_file("${SOURCE}/appdata.json" "${DESTINATION}/appdata.json" COPYONLY)
+endif()

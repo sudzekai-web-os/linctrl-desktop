@@ -1,0 +1,34 @@
+{
+    "name": "Светлая аметистовая",
+    "description": "Мягкая лавандовая тема с аметистовым акцентом",
+    "iconsFontFamily": "bootstrap-icons",
+
+    "primaryColor": "#8050ba",
+    "dangerColor": "#d94a63",
+    "successColor": "#299966",
+    "informationColor": "#4585c5",
+    "warningColor": "#c39330",
+
+    "backgroundColor": "#f3edf9",
+    "surfaceColor": "#fdfaff",
+    "hoverColor": "#ebe1f5",
+    "activeColor": "#dfd0ef",
+    "borderColor": "#d7c6e8",
+
+    "foregroundColor": "#30213f",
+    "alternativeForegroundColor": "#ffffff",
+    "mutedColor": "#826c9b",
+    "disabledColor": "#b3a2c6",
+    "transparentColor": "transparent",
+
+    "fontFamily": "Segoe UI",
+    "fontSize": 16,
+    "iconSize": 22,
+    "headingSize": 26,
+    "subheadingSize": 20,
+    "captionSize": 12,
+
+    "borderRadius": 10,
+    "hoverLightness": 1.2,
+    "activeDarkness": 1.2
+}
