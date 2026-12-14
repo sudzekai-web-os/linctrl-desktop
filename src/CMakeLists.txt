@@ -7,6 +7,15 @@ qt_add_executable(applinctrl_desktop
     main.cpp
 )
 
+if(WIN32)
+    set(APP_VERSION_SUFFIX "-win")
+    set(APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/resources/icons/favicon.ico")
+    configure_file(resources/application.rc.in application.rc @ONLY)
+    target_sources(applinctrl_desktop PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/application.rc")
+endif()
+
+target_compile_definitions(applinctrl_desktop PRIVATE APP_VERSION="${PROJECT_VERSION}${APP_VERSION_SUFFIX}")
+
 qt_add_qml_module(applinctrl_desktop
     URI linctrl_desktop
     OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/linctrl_desktop
@@ -32,6 +41,7 @@ set_target_properties(applinctrl_desktop PROPERTIES
 
 target_link_libraries(applinctrl_desktop PRIVATE
     Qt6::Quick
+    Qt6::Network
 )
 
 install(TARGETS applinctrl_desktop

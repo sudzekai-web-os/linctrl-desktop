@@ -5,6 +5,8 @@ if(MSVC)
 endif()
 
 target_sources(applinctrl_desktop PRIVATE
+    services/network/DeleteTransport.h
+    services/network/DeleteTransport.cpp
     services/file/File.h
     services/file/File.cpp
 
@@ -37,6 +39,7 @@ target_include_directories(applinctrl_desktop PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/services/application
     ${CMAKE_CURRENT_SOURCE_DIR}/services/file
+    ${CMAKE_CURRENT_SOURCE_DIR}/services/network
     ${CMAKE_CURRENT_SOURCE_DIR}/services/directory
     ${CMAKE_CURRENT_SOURCE_DIR}/types/appdata
     ${CMAKE_CURRENT_SOURCE_DIR}/types/appdata/theme

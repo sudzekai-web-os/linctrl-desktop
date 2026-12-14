@@ -28,6 +28,9 @@ void loadFonts(const QString &path)
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
+    app.setApplicationName("LinCtrl");
+    app.setApplicationVersion(QStringLiteral(APP_VERSION));
+    app.setDesktopFileName("linctrl");
 
     loadFonts(":/qt/qml/linctrl_desktop/resources/fonts");
 
