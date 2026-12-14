@@ -1,10 +1,12 @@
 import QtQuick
+import linctrl_desktop
 
 QtObject {
     id: root
 
     property string jwt
     property var server: null
+    readonly property DeleteTransport deletes: DeleteTransport {}
 
     function get(address, callback) {
         return request("GET", address, null, callback);
@@ -15,7 +17,6 @@ QtObject {
     }
 
     function request(method, address, body, callback) {
-        let xhr = new XMLHttpRequest();
         const requestServer = root.server;
         const requestToken = root.jwt;
         const serverAddress = requestServer?.address;
@@ -24,20 +25,8 @@ QtObject {
             address = "http://" + address;
         }
 
-        xhr.open(method, address, true);
-
-        xhr.setRequestHeader("Content-Type", "application/json");
-        xhr.setRequestHeader("Accept", "application/json");
-
-        if (requestToken.length > 0) {
-            xhr.setRequestHeader("Authorization", "Bearer " + requestToken);
-        }
-
-        xhr.onreadystatechange = function () {
-            if (xhr.readyState !== XMLHttpRequest.DONE)
-                return;
-
-            if (xhr.status === 401 && requestToken && requestServer
+        function finish(status, responseText) {
+            if (status === 401 && requestToken && requestServer
                 && requestServer === root.server && requestServer.address === serverAddress
                 && requestServer.session.jwt === requestToken) {
                 requestServer.session.username = "";
@@ -46,7 +35,7 @@ QtObject {
                 return;
             }
 
-            if (xhr.status === 204) {
+            if (status === 204) {
                 if (callback) callback({success: true, data: null, status: 204});
                 return;
             }
@@ -54,22 +43,39 @@ QtObject {
             let data;
 
             try {
-                data = JSON.parse(xhr.responseText);
+                data = JSON.parse(responseText);
             } catch (error) {
-                data = xhr.responseText;
+                data = responseText;
             }
 
             if (callback) {
                 if (!data || typeof data !== "object") {
                     data = {success: false, error: {message: String(data || "Ошибка запроса")}};
                 }
-                data.status = xhr.status;
+                data.status = status;
 
                 callback(data);
             }
-        };
+        }
 
-        xhr.send(body !== null ? JSON.stringify(body) : null);
+        const json = body == null ? null : JSON.stringify(body);
+        // Qt's XMLHttpRequest discards the payload of DELETE requests.
+        if (method === "DELETE" && json !== null) {
+            const id = root.deletes.send(address, json, requestToken, finish);
+            return { abort: function() { root.deletes.cancel(id); } };
+        }
+
+        const xhr = new XMLHttpRequest();
+        xhr.open(method, address, true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.setRequestHeader("Accept", "application/json");
+        if (requestToken.length > 0)
+            xhr.setRequestHeader("Authorization", "Bearer " + requestToken);
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === XMLHttpRequest.DONE)
+                finish(xhr.status, xhr.responseText);
+        };
+        xhr.send(json);
         return { abort: function() { xhr.onreadystatechange = null; xhr.abort(); } };
     }
 }

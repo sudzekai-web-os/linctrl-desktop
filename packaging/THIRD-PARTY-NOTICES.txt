@@ -1,0 +1,17 @@
+Qt: https://www.qt.io/licensing/open-source-lgpl-obligations
+Qt libraries are dynamically linked and can be replaced with compatible builds.
+Corresponding Qt sources: https://download.qt.io/official_releases/qt/
+Windows package: Qt 6.12.1.
+License texts and component notices are included in this directory.
+
+Bootstrap Icons: Copyright The Bootstrap Authors, MIT.
+https://github.com/twbs/icons
+
+Inter: Copyright The Inter Project Authors, SIL Open Font License 1.1.
+https://github.com/rsms/inter
+
+Application icon: Shannon E. Thomas, CC Attribution.
+https://dribbble.com/shannonethomas
+Attribution is also retained in the original SVG.
+
+Windows: Microsoft Visual C++ runtime redistributable libraries.
